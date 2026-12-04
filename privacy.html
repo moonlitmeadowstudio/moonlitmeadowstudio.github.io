@@ -211,7 +211,7 @@
       <div class="page-label">Политика конфиденциальности</div>
       <h1 class="page-title">Как мы работаем с данными</h1>
       <div class="page-meta">
-        <span>📅 Дата обновления: 6 сентября 2026</span>
+        <span>📅 Дата обновления: 4 декабря 2026</span>
         <span>🏢 Moonlit Meadow Studio</span>
       </div>
 
@@ -232,6 +232,7 @@
           <li><a href="#collect">Какие данные мы собираем</a></li>
           <li><a href="#use">Как мы используем данные</a></li>
           <li><a href="#ads">Реклама, аналитика и сторонние сервисы</a></li>
+          <li><a href="#purchases">Покупки в приложении</a></li>
           <li><a href="#third">Передача и раскрытие данных</a></li>
           <li><a href="#store">Хранение и безопасность</a></li>
           <li><a href="#children">Дети</a></li>
@@ -252,6 +253,7 @@
           <li><strong>Данные об использовании</strong> — взаимодействия с функциями, экраны, длительность и частота использования, рекламные показы и действия.</li>
           <li><strong>Идентификаторы устройства и рекламы</strong> — включая IDFA, когда доступ к нему разрешён вами через App Tracking Transparency (ATT).</li>
           <li><strong>Токены уведомлений</strong> — если продукт поддерживает push-уведомления и вы разрешили их получение.</li>
+          <li><strong>Данные покупок</strong> — идентификатор продукта, идентификаторы транзакции и первоначальной транзакции, дата и статус покупки, срок действия права доступа, статус возврата или отзыва и другие сведения, которые Apple предоставляет через StoreKit для проверки и восстановления покупки. Мы не получаем номер банковской карты, платёжные реквизиты или пароль Apple ID.</li>
         </ul>
         <p>Часть данных может храниться только на устройстве, а часть — в iCloud, Firebase или инфраструктуре поставщиков соответствующей функции. Мы не получаем данные банковской карты: платежи и подписки обрабатываются Apple App Store.</p>
         <p>Вы самостоятельно определяете содержание вводимых записей и отвечаете за законность размещения сведений о других людях. Не добавляйте данные третьих лиц без необходимого разрешения.</p>
@@ -263,6 +265,7 @@
         <ul>
           <li>Предоставление, настройка, синхронизация, резервное копирование и восстановление функций продукта</li>
           <li>Авторизация, поддержка совместных пространств и выполнение запросов пользователя</li>
+          <li>Проверка и восстановление покупок, предоставление платных функций, поддержка пользователей и предотвращение мошенничества</li>
           <li>Поддержание безопасности, предотвращение злоупотреблений и защита прав пользователей и студии</li>
           <li>Аналитика, диагностика, тестирование, развитие и улучшение продуктов</li>
           <li>Показ, ограничение частоты и измерение эффективности рекламы в продуктах с рекламой</li>
@@ -284,8 +287,17 @@
         <p>Сторонние поставщики могут самостоятельно обрабатывать технические данные и идентификаторы в соответствии со своими условиями. Отказ от ATT не отключает рекламу, но ограничивает использование IDFA и персонализацию, зависящую от этого разрешения. Настройку можно изменить в iOS: <strong>Настройки → Конфиденциальность и безопасность → Отслеживание</strong>.</p>
       </div>
 
-      <div class="policy-section" id="third">
+      <div class="policy-section" id="purchases">
         <div class="sec-num">04</div>
+        <h2 class="sec-heading">Покупки в приложении</h2>
+        <p>Domik Tracker и другие продукты студии могут предлагать разовые покупки или, если это прямо указано перед оплатой, подписки. Все покупки в iOS оформляются и обрабатываются Apple через App Store и StoreKit. Цена, период, доступные функции и иные существенные условия показываются в интерфейсе покупки Apple до подтверждения оплаты.</p>
+        <p>Moonlit Meadow Studio не получает и не хранит реквизиты банковской карты. Приложение может получать от Apple только сведения, необходимые для подтверждения транзакции, определения действующего права доступа, восстановления покупки, работы поддержки, ведения обязательного учёта, разрешения споров и предотвращения мошенничества.</p>
+        <p>Платные функции предоставляются после успешного подтверждения покупки Apple. Доступ может быть ограничен, приостановлен или прекращён, если транзакция не подтверждена, отменена, возвращена, отозвана, истекла, оспорена либо имеются разумные признаки ошибки, злоупотребления или мошенничества. Восстановление покупки зависит от доступности App Store, используемого Apple Account, типа покупки и технической возможности её восстановления.</p>
+        <p>Apple самостоятельно обрабатывает оплату, налоги, управление подписками и решения по возвратам в соответствии со своими правилами и применимым законодательством. Moonlit Meadow Studio не контролирует платёжную инфраструктуру Apple и не гарантирует одобрение возврата. Если используется подписка, её необходимо отменить в настройках Apple Account; удаление приложения или аккаунта в приложении само по себе подписку не отменяет.</p>
+      </div>
+
+      <div class="policy-section" id="third">
+        <div class="sec-num">05</div>
         <h2 class="sec-heading">Передача и раскрытие данных</h2>
         <p>Мы не продаём персональные данные за денежное вознаграждение. Данные могут передаваться или становиться доступными:</p>
         <ul>
@@ -298,21 +310,22 @@
       </div>
 
       <div class="policy-section" id="store">
-        <div class="sec-num">05</div>
+        <div class="sec-num">06</div>
         <h2 class="sec-heading">Хранение и безопасность</h2>
         <p>Срок хранения зависит от вида данных, функции и места хранения. Локальные данные обычно удаляются при удалении приложения, но могут сохраниться в резервной копии устройства или iCloud. Облачные данные могут храниться, пока активен аккаунт или соответствующая функция, а затем — в течение разумного срока, необходимого для резервного копирования, безопасности, разрешения споров и выполнения юридических обязанностей.</p>
         <p>Запрос на удаление не распространяется на данные, которые мы обязаны или вправе сохранить по закону, для защиты прав, предотвращения мошенничества либо в обезличенном или агрегированном виде. Сроки хранения у сторонних поставщиков определяются их политиками.</p>
+        <p>Минимальные сведения о покупках и правах доступа могут сохраняться в течение срока, необходимого для предоставления приобретённых функций, восстановления покупок, учёта, предотвращения мошенничества, разрешения споров и выполнения юридических обязанностей.</p>
         <p>Мы применяем разумные технические и организационные меры защиты. При этом ни один способ хранения или передачи данных не обеспечивает абсолютной безопасности, поэтому мы не можем гарантировать полное отсутствие несанкционированного доступа, потери или сбоя.</p>
       </div>
 
       <div class="policy-section" id="children">
-        <div class="sec-num">06</div>
+        <div class="sec-num">07</div>
         <h2 class="sec-heading">Дети</h2>
         <p>Наши приложения и игры не предназначены для детей младше 13 лет или иного минимального возраста, установленного применимым законодательством. Мы сознательно не запрашиваем персональные данные таких детей. Если вы считаете, что ребёнок передал нам данные без необходимого согласия, свяжитесь с нами; мы рассмотрим обращение и примем меры, требуемые законом.</p>
       </div>
 
       <div class="policy-section" id="rights">
-        <div class="sec-num">07</div>
+        <div class="sec-num">08</div>
         <h2 class="sec-heading">Ваши права</h2>
         <p>В зависимости от применимого законодательства вы можете иметь право запросить:</p>
         <ul>
@@ -325,7 +338,7 @@
       </div>
 
       <div class="policy-section" id="contact">
-        <div class="sec-num">08</div>
+        <div class="sec-num">09</div>
         <h2 class="sec-heading">Контакт</h2>
         <p>По вопросам этой политики или обработки данных напишите нам:</p>
         <p><strong>Email:</strong> <a href="mailto:moonlitmeadowstudio@gmail.com" class="inline">moonlitmeadowstudio@gmail.com</a></p>
@@ -338,7 +351,7 @@
       <div class="page-label">Privacy Policy</div>
       <h1 class="page-title">How We Handle Your Data</h1>
       <div class="page-meta">
-        <span>📅 Last updated: September 6, 2026</span>
+        <span>📅 Last updated: December 4, 2026</span>
         <span>🏢 Moonlit Meadow Studio</span>
       </div>
 
@@ -359,6 +372,7 @@
           <li><a href="#collect">Data We Collect</a></li>
           <li><a href="#use">How We Use Data</a></li>
           <li><a href="#ads">Advertising, Analytics & Services</a></li>
+          <li><a href="#purchases">In-App Purchases</a></li>
           <li><a href="#third">Data Sharing & Disclosure</a></li>
           <li><a href="#store">Retention & Security</a></li>
           <li><a href="#children">Children</a></li>
@@ -379,6 +393,7 @@
           <li><strong>Usage data</strong> — feature interactions, screens, duration and frequency of use, ad impressions, and ad interactions.</li>
           <li><strong>Device and advertising identifiers</strong> — including IDFA when you permit access through App Tracking Transparency (ATT).</li>
           <li><strong>Notification tokens</strong> — when a product supports push notifications and you allow them.</li>
+          <li><strong>Purchase data</strong> — product identifier, transaction and original transaction identifiers, purchase date and status, entitlement expiration, refund or revocation status, and other information Apple makes available through StoreKit to validate and restore a purchase. We do not receive your payment card number, banking credentials, or Apple ID password.</li>
         </ul>
         <p>Some data may remain only on your device, while other data may be stored in iCloud, Firebase, or infrastructure used by the relevant feature. We do not receive payment card details; purchases and subscriptions are processed by the Apple App Store.</p>
         <p>You control the content you enter and are responsible for having an appropriate legal basis or permission before adding information about another person.</p>
@@ -390,6 +405,7 @@
         <ul>
           <li>Providing, configuring, syncing, backing up, restoring, and supporting product features</li>
           <li>Authentication, shared spaces, and fulfillment of user requests</li>
+          <li>Validating and restoring purchases, providing paid features, supporting users, and preventing fraud</li>
           <li>Maintaining security, preventing abuse, and protecting users and the studio</li>
           <li>Analytics, diagnostics, testing, development, and product improvement</li>
           <li>Serving, frequency-capping, and measuring advertising in ad-supported products</li>
@@ -413,6 +429,15 @@
 
       <div class="policy-section">
         <div class="sec-num">04</div>
+        <h2 class="sec-heading">In-App Purchases</h2>
+        <p>Domik Tracker and other studio products may offer one-time purchases or, when clearly disclosed before payment, subscriptions. All iOS purchases are offered and processed by Apple through the App Store and StoreKit. The price, period, included features, and other material terms are displayed in Apple's purchase interface before you confirm payment.</p>
+        <p>Moonlit Meadow Studio does not receive or store payment card credentials. The app may receive from Apple only the information reasonably necessary to validate a transaction, determine an active entitlement, restore a purchase, provide support, maintain required records, resolve disputes, and prevent fraud.</p>
+        <p>Paid features are provided after Apple successfully verifies the purchase. Access may be limited, suspended, or terminated if a transaction is unverified, canceled, refunded, revoked, expired, disputed, or reasonably suspected to result from an error, abuse, or fraud. Purchase restoration depends on App Store availability, the Apple Account used, the purchase type, and technical eligibility for restoration.</p>
+        <p>Apple independently handles payment processing, taxes, subscription management, and refund decisions under its rules and applicable law. Moonlit Meadow Studio does not control Apple's payment infrastructure and cannot guarantee that Apple will approve a refund. If a subscription is offered, you must cancel it through your Apple Account settings; deleting the app or an in-app account does not by itself cancel the subscription.</p>
+      </div>
+
+      <div class="policy-section">
+        <div class="sec-num">05</div>
         <h2 class="sec-heading">Data Sharing & Disclosure</h2>
         <p>We do not sell personal data for monetary consideration. Data may be disclosed or made available:</p>
         <ul>
@@ -425,21 +450,22 @@
       </div>
 
       <div class="policy-section">
-        <div class="sec-num">05</div>
+        <div class="sec-num">06</div>
         <h2 class="sec-heading">Retention & Security</h2>
         <p>Retention depends on the data type, feature, and storage location. Local data is generally removed when an app is deleted, but may remain in a device backup or iCloud. Cloud data may remain while an account or feature is active and afterward for a reasonable period needed for backups, security, dispute resolution, and legal compliance.</p>
         <p>A deletion request does not apply where data must or may be retained by law, to protect rights, prevent fraud, or in de-identified or aggregated form. Third-party providers determine their own retention periods.</p>
+        <p>Minimum purchase and entitlement records may be retained for as long as reasonably necessary to provide purchased features, restore purchases, maintain records, prevent fraud, resolve disputes, and comply with legal obligations.</p>
         <p>We use reasonable technical and organizational safeguards. No storage or transmission method is completely secure, so we cannot guarantee uninterrupted security or the complete absence of unauthorized access, loss, or failure.</p>
       </div>
 
       <div class="policy-section">
-        <div class="sec-num">06</div>
+        <div class="sec-num">07</div>
         <h2 class="sec-heading">Children</h2>
         <p>Our apps and games are not intended for children under 13 or another minimum age required by applicable law. We do not knowingly request personal data from such children. If you believe a child provided data without required consent, contact us; we will review the request and take steps required by law.</p>
       </div>
 
       <div class="policy-section">
-        <div class="sec-num">07</div>
+        <div class="sec-num">08</div>
         <h2 class="sec-heading">Your Rights</h2>
         <p>Depending on applicable law, you may have the right to request:</p>
         <ul>
@@ -452,7 +478,7 @@
       </div>
 
       <div class="policy-section">
-        <div class="sec-num">08</div>
+        <div class="sec-num">09</div>
         <h2 class="sec-heading">Contact</h2>
         <p>For questions about this policy or data processing, contact us:</p>
         <p><strong>Email:</strong> <a href="mailto:moonlitmeadowstudio@gmail.com" class="inline">moonlitmeadowstudio@gmail.com</a></p>
