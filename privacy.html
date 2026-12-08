@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Политика конфиденциальности — Moonlit Meadow Studio</title>
+  <title>Privacy Policy — Moonlit Meadow Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -184,7 +184,7 @@
     body.lang-en [data-lang-block="en"] { display: block; }
   </style>
 </head>
-<body>
+<body class="lang-en">
 
 <canvas id="stars"></canvas>
 
@@ -196,10 +196,10 @@
         <img src="assets/logo.png" alt="MMS">
         <span class="nav-logo-text">Moonlit Meadow Studio</span>
       </a>
-      <a href="index.html" class="back-btn">← На главную</a>
+      <a href="index.html" class="back-btn">← Back</a>
       <div class="lang-toggle" style="margin-left:12px;">
-        <button class="lang-btn on" data-lang="ru">RU</button>
-        <button class="lang-btn"    data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button class="lang-btn on" data-lang="en" aria-pressed="true">EN</button>
       </div>
     </div>
   </nav>
@@ -539,8 +539,14 @@
   const btns = document.querySelectorAll('.lang-btn');
   const backBtn = document.querySelector('.back-btn');
   function setLang(l){
+    document.documentElement.lang = l;
+    document.title = l==='en' ? 'Privacy Policy — Moonlit Meadow Studio' : 'Политика конфиденциальности — Moonlit Meadow Studio';
     document.body.classList.toggle('lang-en', l==='en');
-    btns.forEach(b=>b.classList.toggle('on', b.dataset.lang===l));
+    btns.forEach(b=>{
+      const selected = b.dataset.lang===l;
+      b.classList.toggle('on', selected);
+      b.setAttribute('aria-pressed', selected);
+    });
     backBtn.textContent = l==='en' ? '← Back' : '← На главную';
   }
   btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
