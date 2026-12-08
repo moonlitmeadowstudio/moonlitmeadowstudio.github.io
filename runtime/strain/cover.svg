@@ -1,0 +1,48 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="cbg" cx="62%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#0d1f23"/>
+      <stop offset="55%" stop-color="#081216"/>
+      <stop offset="100%" stop-color="#04070a"/>
+    </radialGradient>
+    <radialGradient id="cplayer" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#7ffce0"/><stop offset="55%" stop-color="#3ef0c8"/><stop offset="100%" stop-color="#0e7a64"/>
+    </radialGradient>
+    <radialGradient id="cenemy" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#ff97a3"/><stop offset="100%" stop-color="#8a2f3c"/>
+    </radialGradient>
+    <radialGradient id="cenemy2" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#d3bdff"/><stop offset="100%" stop-color="#574a86"/>
+    </radialGradient>
+    <filter id="cglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#cbg)"/>
+
+  <!-- сеть клеток (правая часть) -->
+  <g stroke-linecap="round" fill="none" opacity="0.45">
+    <path d="M1300 720 L1520 600" stroke="#3ef0c8" stroke-width="9"/>
+    <path d="M1300 720 L1180 470" stroke="#3ef0c8" stroke-width="9"/>
+    <path d="M1520 600 L1640 380" stroke="#5a6b76" stroke-width="7"/>
+    <path d="M1180 470 L1410 300" stroke="#5a6b76" stroke-width="7"/>
+    <path d="M1410 300 L1640 380" stroke="#5a6b76" stroke-width="7"/>
+    <path d="M1520 600 L1700 740" stroke="#ff8390" stroke-width="7"/>
+  </g>
+  <g filter="url(#cglow)">
+    <circle cx="1300" cy="720" r="120" fill="url(#cplayer)"/>
+    <circle cx="1180" cy="470" r="62" fill="url(#cplayer)" opacity="0.9"/>
+    <circle cx="1520" cy="600" r="56" fill="url(#cplayer)" opacity="0.85"/>
+  </g>
+  <circle cx="1640" cy="380" r="74" fill="url(#cenemy)"/>
+  <circle cx="1700" cy="740" r="58" fill="url(#cenemy2)"/>
+  <circle cx="1410" cy="300" r="56" fill="#1a1606" stroke="#ffd24a" stroke-width="7"/>
+  <text x="1410" y="322" font-family="'Nunito',system-ui,sans-serif" font-size="72" font-weight="900" fill="#ffd24a" text-anchor="middle">✦</text>
+  <circle cx="1280" cy="700" r="42" fill="#eafff8" opacity="0.3"/>
+
+  <!-- вордмарк -->
+  <text x="150" y="520" font-family="'Nunito',system-ui,sans-serif" font-size="190" font-weight="900" letter-spacing="14" fill="#eafff8" style="filter:drop-shadow(0 0 40px #3ef0c855)">ШТАММ</text>
+  <text x="160" y="600" font-family="'Nunito',system-ui,sans-serif" font-size="46" font-weight="800" letter-spacing="10" fill="#7fb8ad">ГОНКА ГЕНОМОВ</text>
+  <text x="160" y="680" font-family="'Nunito',system-ui,sans-serif" font-size="34" font-weight="700" fill="#9fb2b8">Захватывай · Эволюционируй · Заражай весь мир</text>
+</svg>

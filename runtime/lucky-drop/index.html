@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Lucky Drop</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+
+<!-- CrazyGames HTML5 SDK v3 (outside the platform it degrades silently → standalone dev mode). -->
+
+<!-- Fonts — self-hosted (woff2 + unicode-range, no external requests, sitelock-friendly
+     per CrazyGames requirements). Files in fonts/, declarations in fonts.css. -->
+<link rel="stylesheet" href="fonts.css">
+
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <!-- Сцена: на телефоне игра во весь экран, на десктопе — рамка по центру с
+       анимированным фоном вокруг. -->
+  <div id="stage">
+    <div id="bg" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="blob b4"></span>
+      <span class="blob b5"></span>
+    </div>
+    <div id="frame">
+      <div id="app"><!-- собирается из game.js --></div>
+    </div>
+  </div>
+
+  <script src="/sdk/igronity-sdk.js?v=1.3"></script>
+  <script src="platform.js?v=igronity1"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="sound.js?v=9"></script>
+  <script src="game.js?v=37"></script>
+</body>
+</html>

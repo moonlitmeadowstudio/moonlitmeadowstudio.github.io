@@ -1,0 +1,117 @@
+/* ============================================================================
+   LUCKY DROP — базовые стили, рамка телефона и keyframes.
+   Динамические (зависящие от темы/скина) стили задаются инлайном из game.js,
+   как в дизайн-референсе. Здесь — только статика и анимации.
+   ============================================================================ */
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: radial-gradient(120% 120% at 50% 0%, #1c2030, #0b0d14);
+  font-family: 'Nunito', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* Мобильная «закалка»: без оверскролла/pull-to-refresh, без выделения текста и
+     iOS-callout по долгому тапу. Яндекс.Игры — преимущественно мобильная аудитория. */
+  overscroll-behavior: none;
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+body { position: fixed; inset: 0; width: 100%; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+button {
+  font-family: inherit;
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+
+/* Сцена и масштабируемая рамка (логический размер 392×852). */
+#stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#frame {
+  width: 392px; height: 852px;
+  transform-origin: center center;
+  position: relative;
+}
+#app {
+  position: relative;
+  width: 392px; height: 852px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  border-radius: 34px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* ===== Адаптация ===== */
+/* Телефон (узкий портретный вьюпорт): игра во весь экран — без скруглений и тени. */
+body.is-mobile { background: #0a1530; }   /* фон под редкими тонкими полями на «широких» телефонах */
+body.is-mobile #app { border-radius: 0 !important; box-shadow: none !important; }
+body.is-mobile #bg { display: none; }
+
+/* Безопасная зона сверху (только мобилка): опускаем верхние панели ниже выреза/«острова»
+   iPhone и верхнего бара CrazyGames. env() работает благодаря viewport-fit=cover.
+   max(...,26px) — гарантированный отступ даже без аппаратного выреза (для UI CrazyGames). */
+body.is-mobile #hud { padding-top: max(env(safe-area-inset-top, 0px), 26px) !important; }
+body.is-mobile #game-hud { padding-top: max(env(safe-area-inset-top, 0px), 26px) !important; }
+
+/* Десктоп/широкий экран: рамка «телефона» по центру (во всю высоту), по бокам —
+   яркий анимированный фон из дрейфующих цветных пятен. */
+#bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; display: none;
+  background:
+    radial-gradient(120% 90% at 50% 120%, rgba(40,60,140,.55), transparent 60%),
+    radial-gradient(140% 120% at 50% -20%, #2a3a72 0%, #18204a 42%, #0a0e22 100%);
+}
+body.is-desktop #bg { display: block; }
+#frame { z-index: 1; }
+/* мягкий «бегающий» блик поверх пятен */
+#bg::after {
+  content: ''; position: absolute; inset: -25%;
+  background: radial-gradient(38% 46% at 30% 35%, rgba(150,185,255,.16), transparent 70%);
+  animation: bgSheen 18s ease-in-out infinite;
+}
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(72px);
+  mix-blend-mode: screen; will-change: transform;
+}
+.blob.b1 { width: 54vmax; height: 54vmax; left: -14vmax; top: -10vmax;  background: #3b6bff; opacity: .62; animation: bgFloat1 17s ease-in-out infinite; }
+.blob.b2 { width: 46vmax; height: 46vmax; right: -14vmax; top: 0;       background: #ff4fa0; opacity: .52; animation: bgFloat2 21s ease-in-out infinite; }
+.blob.b3 { width: 50vmax; height: 50vmax; left: -6vmax;  bottom: -16vmax; background: #22d3c4; opacity: .50; animation: bgFloat3 19s ease-in-out infinite; }
+.blob.b4 { width: 40vmax; height: 40vmax; right: -8vmax; bottom: -12vmax; background: #ffb54a; opacity: .46; animation: bgFloat1 25s ease-in-out infinite reverse; }
+.blob.b5 { width: 38vmax; height: 38vmax; left: 8vmax;   bottom: 6vmax;   background: #9b5cff; opacity: .42; animation: bgFloat2 23s ease-in-out infinite reverse; }
+@keyframes bgFloat1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(8vmax,5vmax) scale(1.16)} }
+@keyframes bgFloat2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-7vmax,7vmax) scale(1.12)} }
+@keyframes bgFloat3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(6vmax,-6vmax) scale(1.18)} }
+@keyframes bgSheen  { 0%,100%{transform:translate(0,0); opacity:.45} 50%{transform:translate(46vw,24vh); opacity:.9} }
+@media (prefers-reduced-motion: reduce) { .blob, #bg::after { animation: none !important; } }
+
+/* Candy-3D нажатие: класс .candy получает «утопление» по :active.
+   Конкретная тень задаётся инлайном; здесь — лишь сдвиг как фолбэк. */
+.press:active { transform: translateY(3px); }
+.press-lg:active { transform: translateY(6px); }
+.press-sm:active { transform: translateY(2px); }
+.tap:active { transform: scale(.94); }
+
+/* ===== keyframes (из дизайн-референса) ===== */
+@keyframes ld-pop{0%{transform:scale(.85)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes ld-hint{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes ld-toast{0%{transform:translate(-50%,-12px);opacity:0}12%{transform:translate(-50%,0);opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes ld-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes ld-float2{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+@keyframes ld-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ld-glow{0%,100%{box-shadow:0 0 0 3px rgba(255,210,74,.45),0 6px 14px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(255,210,74,.25),0 6px 16px rgba(0,0,0,.4)}}
+@keyframes ld-combo{0%{transform:scale(.4);opacity:0}30%{transform:scale(1.18);opacity:1}55%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+@keyframes ld-levelup{0%{transform:scale(.5) translateY(10px);opacity:0}18%{transform:scale(1.12) translateY(0);opacity:1}82%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(.96) translateY(-6px);opacity:0}}
+@keyframes ld-lvlbanner{0%{transform:translateY(-26px);opacity:0}13%{transform:translateY(0);opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(-14px);opacity:0}}
+/* Индикатор готовой цели на иконке «Цели» */
+@keyframes ld-badgepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+@keyframes ld-goalglow{0%,100%{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 12px rgba(0,0,0,.32),0 0 0 0 rgba(255,210,74,.55)}50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 12px rgba(0,0,0,.32),0 0 0 7px rgba(255,210,74,0)}}
+
+/* Списки (цели/достижения) прокручиваются пальцем и колёсиком, но полоса скролла скрыта */
+.ld-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.ld-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Утилита: скрытый элемент */
+.hidden { display: none !important; }
